@@ -85,18 +85,12 @@ margin-top:25px;
 margin-bottom:8px;
 }
 
-input, textarea{
+input{
 width:100%;
 padding:12px;
 border:1px solid #ccc;
 border-radius:10px;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
-textarea{
-min-height:90px;
-resize:vertical;
 }
 
 button{
@@ -138,21 +132,11 @@ TOTAL: <span id="total">0.00</span> RON
 </div>
 
 <label>Nume complet</label>
+
 <input
 type="text"
 id="name"
 placeholder="Ex: Andreea Popescu">
-
-<label>Telefon</label>
-<input
-type="tel"
-id="phone"
-placeholder="Număr de telefon">
-
-<label>Observații</label>
-<textarea
-id="notes"
-placeholder="Observații suplimentare..."></textarea>
 
 <button type="button" onclick="sendOrder()">
 Trimite Comanda pe WhatsApp
@@ -233,16 +217,9 @@ total.toFixed(2);
 function sendOrder(){
 
 const name=document.getElementById("name").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const notes=document.getElementById("notes").value.trim();
 
 if(!name){
 document.getElementById("name").focus();
-return;
-}
-
-if(!phone){
-document.getElementById("phone").focus();
 return;
 }
 
@@ -276,22 +253,22 @@ return;
 
 let text="COMANDĂ NOUĂ - SUGA&HOPE SRL\n\n";
 
-text+="Nume complet: "+name+"\n";
-text+="Telefon: "+phone+"\n\n";
-
+text+="Nume complet: "+name+"\n\n";
 text+="PRODUSE COMANDATE:\n";
 text+=order;
 
 text+="\nTOTAL: "+total.toFixed(2)+" RON";
 
-if(notes){
-text+="\n\nObservații:\n"+notes;
-}
+const message=encodeURIComponent(text);
 
-const whatsapp=
-"https://wa.me/40732014032?text="+encodeURIComponent(text);
+const whatsapp1=
+"https://wa.me/40728042125?text="+message;
 
-window.open(whatsapp,"_blank");
+const whatsapp2=
+"https://wa.me/40747778672?text="+message;
+
+window.open(whatsapp1,"_blank");
+window.open(whatsapp2,"_blank");
 
 }
 
