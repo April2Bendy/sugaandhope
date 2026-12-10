@@ -85,20 +85,31 @@ input {
     box-sizing: border-box;
 }
 
-button {
-    margin-top: 16px;
+.whatsapp-button {
+    margin-top: 20px;
     width: 100%;
-    padding: 15px;
+    padding: 16px;
     border: none;
     border-radius: 10px;
-    background: #d63384;
+    background: #25D366;
     color: white;
     font-size: 17px;
+    font-weight: bold;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
-button:hover {
-    background: #b81f6f;
+.whatsapp-button:hover {
+    background: #1ebe5d;
+}
+
+.whatsapp-icon {
+    width: 25px;
+    height: 25px;
+    fill: white;
 }
 
 .map-box {
@@ -136,25 +147,11 @@ button:hover {
 }
 
 @media(max-width:600px) {
-    body {
-        padding: 10px;
-    }
-
-    .container {
-        padding: 18px;
-    }
-
-    .title {
-        font-size: 32px;
-    }
-
-    .product {
-        align-items: flex-start;
-    }
-
-    .qty {
-        min-width: 64px;
-    }
+    body { padding: 10px; }
+    .container { padding: 18px; }
+    .title { font-size: 32px; }
+    .product { align-items: flex-start; }
+    .qty { min-width: 64px; }
 }
 </style>
 </head>
@@ -181,12 +178,11 @@ button:hover {
     <label for="name">Nume complet</label>
     <input type="text" id="name" placeholder="Ex: Andreea Popescu">
 
-    <button type="button" onclick="sendOrder(1)">
-        Trimite comanda la primul număr WhatsApp
-    </button>
-
-    <button type="button" onclick="sendOrder(2)">
-        Trimite comanda la al doilea număr WhatsApp
+    <button type="button" class="whatsapp-button" onclick="sendOrder()">
+        <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.41 2.08 7.77L.5 31.5l7.95-2.08A15.4 15.4 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.2c-2.38 0-4.72-.64-6.75-1.86l-.48-.29-4.72 1.24 1.26-4.6-.31-.5A12.65 12.65 0 1 1 16 28.7zm6.95-9.48c-.38-.19-2.23-1.1-2.58-1.23-.35-.13-.6-.19-.85.19-.25.38-.98 1.23-1.2 1.48-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.89-1.13-1.01-1.9-2.25-2.12-2.63-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.17-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.67 4.08 6.46 5.72.9.39 1.6.62 2.15.79.9.29 1.72.25 2.37.15.72-.11 2.23-.91 2.55-1.8.32-.89.32-1.65.22-1.8-.1-.16-.35-.25-.73-.44z"/>
+        </svg>
+        Trimite comanda prin Doina CCF
     </button>
 
     <section class="map-box">
@@ -206,7 +202,6 @@ button:hover {
 </div>
 
 <script>
-
 const products = [
     ["Pâine cu mălai 350g", 4],
     ["Pâine cu maia 300g", 2.5],
@@ -223,7 +218,6 @@ const products = [
 const container = document.getElementById("products");
 
 products.forEach((p, i) => {
-
     let options = "";
 
     for (let x = 0; x <= 10; x++) {
@@ -245,7 +239,6 @@ products.forEach((p, i) => {
 });
 
 function calculate() {
-
     let total = 0;
 
     products.forEach((p, i) => {
@@ -256,12 +249,11 @@ function calculate() {
     document.getElementById("total").innerText = total.toFixed(2);
 }
 
-function sendOrder(which) {
-
+function sendOrder() {
     const name = document.getElementById("name").value.trim();
 
     if (!name) {
-        alert("Vă rugăm să introduceți numele.");
+        alert("Vă rugăm să introduceți numele complet.");
         document.getElementById("name").focus();
         return;
     }
@@ -270,15 +262,11 @@ function sendOrder(which) {
     let order = "";
 
     products.forEach((p, i) => {
-
         const q = parseInt(document.getElementById("q" + i).value) || 0;
 
         if (q > 0) {
-
             const value = q * p[1];
-
             total += value;
-
             order += `${p[0]} x ${q} = ${value.toFixed(2)} RON\n`;
         }
     });
@@ -289,21 +277,17 @@ function sendOrder(which) {
     }
 
     let message = "COMANDĂ NOUĂ - LUCI SI IULIA SRL\n\n";
-
     message += "Nume complet: " + name + "\n\n";
     message += "PRODUSE COMANDATE:\n" + order;
     message += "\nTOTAL: " + total.toFixed(2) + " RON";
 
-    const phone = which === 1
-        ? "40728042125"
-        : "40747778672";
+    const phone = "40728042125";
 
     const whatsappURL =
         "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
 }
-
 </script>
 
 </body>
