@@ -4,111 +4,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>SUGA&HOPE SRL</title>
+<title>LUCI SI IULIA SRL</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
 <style>
-
-body{
-font-family:Arial,sans-serif;
-background:#f8f4f7;
-margin:0;
-padding:20px;
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f4f7;
+    margin: 0;
+    padding: 20px;
 }
 
-.container{
-max-width:900px;
-margin:auto;
-background:white;
-padding:25px;
-border-radius:16px;
-box-shadow:0 2px 15px rgba(0,0,0,.08);
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 2px 15px rgba(0,0,0,.08);
 }
 
-.title{
-font-family:'Playfair Display',serif;
-text-align:center;
-font-size:42px;
-line-height:1.1;
-margin-bottom:25px;
-background:linear-gradient(
-45deg,
-#8f1158,
-#ff5cab,
-#cf2f7a,
-#ffb3d9
-);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
+.title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 42px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    background: linear-gradient(45deg,#8f1158,#ff5cab,#cf2f7a,#ffb3d9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.subtitle{
-text-align:center;
-color:#666;
-margin-bottom:25px;
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
 }
 
-.product{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:12px 0;
-border-bottom:1px solid #eee;
-gap:15px;
+.product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    gap: 15px;
 }
 
-.product-name{
-font-weight:bold;
+.product-name {
+    font-weight: bold;
 }
 
-.qty{
-padding:8px;
-border-radius:8px;
-border:1px solid #ccc;
-min-width:70px;
+.qty {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 70px;
 }
 
-.total{
-font-size:28px;
-font-weight:bold;
-text-align:right;
-margin-top:20px;
-color:#8f1158;
+.total {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+    color: #8f1158;
 }
 
-label{
-font-weight:bold;
-display:block;
-margin-top:25px;
-margin-bottom:8px;
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 8px;
 }
 
-input{
-width:100%;
-padding:12px;
-border:1px solid #ccc;
-border-radius:10px;
-box-sizing:border-box;
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
 }
 
-button{
-margin-top:25px;
-width:100%;
-padding:15px;
-border:none;
-border-radius:10px;
-background:#d63384;
-color:white;
-font-size:18px;
-cursor:pointer;
+button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #d63384;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
 }
 
-button:hover{
-background:#b81f6f;
+button:hover {
+    background: #b81f6f;
 }
 
+.map-box {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid #f0d7e5;
+    border-radius: 14px;
+    background: #fff9fc;
+    text-align: center;
+}
+
+.map-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8f1158;
+    margin: 0 0 8px;
+}
+
+.map-box p {
+    color: #666;
+    margin: 0 0 14px;
+}
+
+.map-link {
+    display: block;
+    text-decoration: none;
+    background: #8f1158;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.map-link:hover {
+    background: #6f0d45;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .product {
+        align-items: flex-start;
+    }
+
+    .qty {
+        min-width: 64px;
+    }
+}
 </style>
 </head>
 
@@ -116,160 +163,145 @@ background:#b81f6f;
 
 <div class="container">
 
-<h1 class="title">
-COMANDĂ NOUĂ<br>
-SUGA&HOPE SRL
-</h1>
+    <h1 class="title">
+        COMANDĂ NOUĂ<br>
+        LUCI SI IULIA SRL
+    </h1>
 
-<p class="subtitle">
-Selectați produsele și cantitățile dorite
-</p>
+    <p class="subtitle">
+        Selectați produsele și cantitățile dorite
+    </p>
 
-<div id="products"></div>
+    <div id="products"></div>
 
-<div class="total">
-TOTAL: <span id="total">0.00</span> RON
-</div>
+    <div class="total">
+        TOTAL: <span id="total">0.00</span> RON
+    </div>
 
-<label>Nume complet</label>
+    <label for="name">Nume complet</label>
+    <input type="text" id="name" placeholder="Ex: Andreea Popescu">
 
-<input
-type="text"
-id="name"
-placeholder="Ex: Andreea Popescu">
+    <button type="button" onclick="sendOrder(1)">
+        Trimite comanda la primul număr WhatsApp
+    </button>
 
-<button type="button" onclick="sendOrder()">
-Trimite Comanda pe WhatsApp
-</button>
+    <button type="button" onclick="sendOrder(2)">
+        Trimite comanda la al doilea număr WhatsApp
+    </button>
+
+    <section class="map-box">
+        <h2>Unde ne găsiți</h2>
+        <p>Deschideți locația noastră direct în Google Maps.</p>
+
+        <a
+            class="map-link"
+            href="https://maps.app.goo.gl/G18CzJKbBT5cbMeM7"
+            target="_blank"
+            rel="noopener"
+        >
+            Vezi locația pe hartă
+        </a>
+    </section>
 
 </div>
 
 <script>
 
 const products = [
-
-["Pâine cu mălai 350g",4],
-["Pâine cu maia 300g",2.5],
-["Pâine cu maia 600g",7],
-["Pâine țărănească pe vatră 600g",6.5],
-["Lipie festivă 350g",10],
-["Lipie festivă 450g",12],
-["Lipie festivă 600g",15],
-["Chec 370g",10],
-["Cozonac cu nucă, stafide și cacao",15],
-["Cozonac cu nucă, stafide, cacao și rahat",17]
-
+    ["Pâine cu mălai 350g", 4],
+    ["Pâine cu maia 300g", 2.5],
+    ["Pâine cu maia 600g", 7],
+    ["Pâine țărănească pe vatră 600g", 6.5],
+    ["Lipie festivă 350g", 10],
+    ["Lipie festivă 450g", 12],
+    ["Lipie festivă 600g", 15],
+    ["Chec 370g", 10],
+    ["Cozonac cu nucă, stafide și cacao", 15],
+    ["Cozonac cu nucă, stafide, cacao și rahat", 17]
 ];
 
-const container=document.getElementById("products");
+const container = document.getElementById("products");
 
-products.forEach((p,i)=>{
+products.forEach((p, i) => {
 
-let options="";
+    let options = "";
 
-for(let x=0;x<=10;x++){
-options+=`<option value="${x}">${x}</option>`;
-}
+    for (let x = 0; x <= 10; x++) {
+        options += `<option value="${x}">${x}</option>`;
+    }
 
-container.innerHTML+=`
+    container.innerHTML += `
+        <div class="product">
+            <div>
+                <div class="product-name">${p[0]}</div>
+                <div>${p[1].toFixed(2)} RON</div>
+            </div>
 
-<div class="product">
-
-<div>
-<div class="product-name">${p[0]}</div>
-<div>${p[1].toFixed(2)} RON</div>
-</div>
-
-<select
-id="q${i}"
-class="qty"
-onchange="calculate()">
-
-${options}
-
-</select>
-
-</div>
-
-`;
-
+            <select id="q${i}" class="qty" onchange="calculate()">
+                ${options}
+            </select>
+        </div>
+    `;
 });
 
-function calculate(){
+function calculate() {
 
-let total=0;
+    let total = 0;
 
-products.forEach((p,i)=>{
+    products.forEach((p, i) => {
+        const q = parseInt(document.getElementById("q" + i).value) || 0;
+        total += q * p[1];
+    });
 
-const q=parseInt(
-document.getElementById("q"+i).value
-)||0;
-
-total+=q*p[1];
-
-});
-
-document.getElementById("total").innerText=
-total.toFixed(2);
-
+    document.getElementById("total").innerText = total.toFixed(2);
 }
 
-function sendOrder(){
+function sendOrder(which) {
 
-const name=document.getElementById("name").value.trim();
+    const name = document.getElementById("name").value.trim();
 
-if(!name){
-document.getElementById("name").focus();
-return;
-}
+    if (!name) {
+        alert("Vă rugăm să introduceți numele.");
+        document.getElementById("name").focus();
+        return;
+    }
 
-let total=0;
-let order="";
+    let total = 0;
+    let order = "";
 
-products.forEach((p,i)=>{
+    products.forEach((p, i) => {
 
-const q=parseInt(
-document.getElementById("q"+i).value
-)||0;
+        const q = parseInt(document.getElementById("q" + i).value) || 0;
 
-if(q>0){
+        if (q > 0) {
 
-const value=q*p[1];
+            const value = q * p[1];
 
-total+=value;
+            total += value;
 
-order+=`${p[0]} x ${q} = ${value.toFixed(2)} RON\n`;
+            order += `${p[0]} x ${q} = ${value.toFixed(2)} RON\n`;
+        }
+    });
 
-}
+    if (order === "") {
+        alert("Vă rugăm să selectați cel puțin un produs.");
+        return;
+    }
 
-});
+    let message = "COMANDĂ NOUĂ - LUCI SI IULIA SRL\n\n";
 
-if(order===""){
-document.getElementById("products").scrollIntoView({
-behavior:"smooth"
-});
-return;
-}
+    message += "Nume complet: " + name + "\n\n";
+    message += "PRODUSE COMANDATE:\n" + order;
+    message += "\nTOTAL: " + total.toFixed(2) + " RON";
 
-let text="COMANDĂ NOUĂ - SUGA&HOPE SRL\n\n";
+    const phone = which === 1
+        ? "40728042125"
+        : "40747778672";
 
-text+="Nume complet: "+name+"\n\n";
-text+="PRODUSE COMANDATE:\n";
-text+=order;
+    const whatsappURL =
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
 
-text+="\nTOTAL: "+total.toFixed(2)+" RON";
-
-const message=encodeURIComponent(text);
-
-const whatsapp1=
-"https://wa.me/40728042125?text="+message;
-
-const whatsapp2=
-"https://wa.me/40747778672?text="+message;
-
-window.open(whatsapp1,"_blank");
-window.open(whatsapp2,"_blank");
-
+    window.open(whatsappURL, "_blank");
 }
 
 </script>
